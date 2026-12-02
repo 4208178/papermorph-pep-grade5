@@ -1942,7 +1942,12 @@ function seekInto(i, frac) {
 }
 function start(i, play) {
   stopAudio(); clearCards();
-  // P.gen counts starts: a done() kept from an earlier start of this same beat (a step replayed) no longer counts
+  // Clear previous beat's visual content from scene, keeping only S-managed groups
+  // so beat content does not accumulate across seeks and normal playback.
+  for (const child of Array.from(scene.children)) {
+    if (child !== S.list && child !== S.line && child !== S.venn) child.remove();
+  }
+  S.panel = null;
   const gen = P.gen = (P.gen || 0) + 1;
   Object.assign(P, { i, t: 0, idle: 0, waiting: false, done: false, afail: false, stall: 0, ct: 0, lost: 0, back: 0 });
   P.end = runBeat(i);

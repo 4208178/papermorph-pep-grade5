@@ -12,7 +12,7 @@
 <script src="audio/zh/timings.js"></script>
 <script>
 'use strict';
-const CHAPTER = { number: 1, title: "Unit One: What's he like?", minutes: 10, language: 'zh', next: '../ch02/' };
+const CHAPTER = { number: 1, title: "Unit One: What's he like?", minutes: 10, language: 'zh', next: '../ch02/', lead: false };
 
 /* ---------- beats: m(k, off) returns the time narration word k starts; D = pre + audio duration ---------- */
 const BEATS = [
@@ -72,7 +72,7 @@ const BEATS = [
       tw(g, { o: 1 }, start, .6);
       tw(g, { o: 0 }, D - 1.2, .6);
     });
-  }],
+  }, { lead: false }],
 
   // --- teachers ---
   ['teachers', '学校的老师们', (m, D) => {

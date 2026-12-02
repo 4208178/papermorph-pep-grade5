@@ -1942,12 +1942,9 @@ function seekInto(i, frac) {
 }
 function start(i, play) {
   stopAudio(); clearCards();
-  // Clear previous beat's visual content from scene, keeping only S-managed groups
-  // so beat content does not accumulate across seeks and normal playback.
-  for (const child of Array.from(scene.children)) {
-    if (child !== S.list && child !== S.line && child !== S.venn) child.remove();
-  }
-  S.panel = null;
+  // reset() clears the scene and initializes S.list/S.line/S.venn; without it old
+  // beat content accumulates and never gets removed, so later beats show stale content.
+  reset();
   const gen = P.gen = (P.gen || 0) + 1;
   Object.assign(P, { i, t: 0, idle: 0, waiting: false, done: false, afail: false, stall: 0, ct: 0, lost: 0, back: 0 });
   P.end = runBeat(i);

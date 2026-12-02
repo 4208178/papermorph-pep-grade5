@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit Two: Meet Robin! — 五年级英语 人教PEP版</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="stylesheet" href="../lib/volume.css">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 2, title: "Unit Two: Meet Robin!", minutes: 8, language: 'zh', next: '../ch03/' };
+
+/* ---------- beats: m(k, off) returns the time narration word k starts ---------- */
+const BEATS = [
+  // --- intro ---
+  ['intro', '第二章介绍', (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, '五年级英语 上册', { x: 800, y: 300, size: 28, fill: COL.dim, anchor: 'middle' });
+    T(g, 'Unit Two: Meet Robin!', { x: 800, y: 420, size: 96, weight: 600, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.1);
+    const r = T(scene, '认识 Robin 机器人，学习 am/is/are 语法，听故事', 800, 640, 1.2, { size: 30, fill: COL.dim, anchor: 'middle' });
+    tw(g, { o: 0, y: -24 }, D - 1.0, .8);
+    hide(r, D - 1.0, .8);
+  }],
+
+  // --- robin ---
+  ['robin', '认识 Robin 机器人', (m, D) => {
+    panel(0);
+    const g = G(scene, { o: 0 });
+    T(g, "Robin", { x: 800, y: 200, size: 48, weight: 600, anchor: 'middle', fill: COL.chalk });
+    T(g, "My grandpa made him.", { x: 800, y: 270, size: 26, fill: COL.dim, anchor: 'middle' });
+    T(g, "short but strong", { x: 600, y: 380, size: 30, fill: COL.task, anchor: 'middle' });
+    T(g, "clever", { x: 800, y: 380, size: 30, fill: COL.task, anchor: 'middle' });
+    T(g, "strict", { x: 1000, y: 380, size: 30, fill: COL.task, anchor: 'middle' });
+    T(g, "hard-working", { x: 600, y: 460, size: 28, fill: COL.task, anchor: 'middle' });
+    T(g, "helpful", { x: 800, y: 460, size: 28, fill: COL.task, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, m('start'), 1.0);
+    tw(g, { o: 0, y: -40 }, D - 1.2, .8);
+  }],
+
+  // --- grammar ---
+  ['grammar', '语法：am/is/are', (m, D) => {
+    panel(0);
+    const g = G(scene, { o: 0 });
+    T(g, 'am / is / are', { x: 800, y: 180, size: 48, weight: 600, anchor: 'middle', fill: COL.chalk });
+    T(g, "I am helpful.", { x: 500, y: 280, size: 28, fill: COL.chalk, anchor: 'middle' });
+    T(g, "He is funny.", { x: 800, y: 280, size: 28, fill: COL.chalk, anchor: 'middle' });
+    T(g, "She is kind.", { x: 1100, y: 280, size: 28, fill: COL.chalk, anchor: 'middle' });
+    T(g, "Miss Chen is a maths/science teacher.", { x: 800, y: 380, size: 24, fill: COL.dim, anchor: 'middle' });
+    T(g, "Mr Grey is a music/Chinese teacher.", { x: 800, y: 420, size: 24, fill: COL.dim, anchor: 'middle' });
+    T(g, "It is small. They are old. We are strong!", { x: 800, y: 500, size: 24, fill: COL.dim, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, m('start'), 1.0);
+    tw(g, { o: 0, y: -40 }, D - 1.2, .8);
+  }],
+
+  // --- story ---
+  ['story', '故事时间', (m, D) => {
+    panel(0);
+    const g = G(scene, { o: 0 });
+    T(g, "Story time", { x: 800, y: 160, size: 44, weight: 600, anchor: 'middle', fill: COL.chalk });
+    T(g, "Zip: Our new PE teacher will come today!", { x: 800, y: 240, size: 24, fill: COL.chalk, anchor: 'middle' });
+    T(g, "Zoom: Really? What's he like?", { x: 800, y: 280, size: 24, fill: COL.chalk, anchor: 'middle' });
+    T(g, "Rabbit: I am your new PE teacher!", { x: 800, y: 340, size: 26, fill: COL.task, anchor: 'middle' });
+    T(g, "Rabbit scores ten goals.", { x: 800, y: 400, size: 24, fill: COL.dim, anchor: 'middle' });
+    T(g, "Zoom: He must be tall and strong!", { x: 800, y: 460, size: 24, fill: COL.dim, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, m('start'), 1.0);
+    tw(g, { o: 0, y: -40 }, D - 1.2, .8);
+  }],
+
+  // --- quiz 1 ---
+  ['quiz1', '快速测验：Robin 怎么样？', () => {}, {
+    ask: done => quiz(BAND, [{
+      id: 'c-robin',
+      prompt: ['Robin 是什么样的机器人？'],
+      build: choice([
+        ['高个子，胖'],
+        ['矮个子，强壮，聪明'],
+        ['年纪大，严格'],
+        ['瘦，弱']
+      ], 1, '正确！教材第12页：Robin is short but strong. He is really clever.',
+        (v) => '不太对。教材说：short but strong, clever。')
+    }], done)
+  }],
+
+  // --- quiz 2 ---
+  ['quiz2', '快速测验：am/is/are', () => {}, {
+    ask: done => quiz(BAND, [{
+      id: 'c-amisare',
+      prompt: ['He _____ funny. (用 am/is/are 填空)'],
+      build: choice([
+        ['am'],
+        ['is'],
+        ['are'],
+        ['be']
+      ], 1, '正确！He is funny. 第三人称单数用 is。',
+        (v) => '不太对。He 是第三人称单数，用 is。')
+    }], done)
+  }],
+
+  // --- summary ---
+  ['summary', '第二章小结', (m, D) => {
+    panel(0);
+    const g = G(scene, { o: 0 });
+    T(g, '第二章小结', { x: 800, y: 180, size: 48, weight: 600, anchor: 'middle' });
+    T(g, '✓ Robin：short but strong, clever, strict, hard-working, helpful', { x: 800, y: 280, size: 24, fill: COL.chalk, anchor: 'middle' });
+    T(g, '✓ am/is/are：I am..., He is..., She is..., It is..., They are..., We are...', { x: 800, y: 340, size: 22, fill: COL.chalk, anchor: 'middle' });
+    T(g, '✓ 故事：新的体育老师是兔子 Rabbit，踢足球很好', { x: 800, y: 400, size: 22, fill: COL.dim, anchor: 'middle' });
+    T(g, '继续加油，多听、多说、多读、多写！', { x: 800, y: 480, size: 26, fill: COL.task, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .4, 1.0);
+  }],
+
+  // --- finish ---
+  ['finish', '完成', () => {}, { ask: finishCard }]
+].map(([id, title, run, extra]) => ({ id, title, run: run || (() => {}), ...extra }));
+
+boot();
+</script>
+</body>
+</html>

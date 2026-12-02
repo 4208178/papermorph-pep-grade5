@@ -1,0 +1,14 @@
+{
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "+0%",
+  "beats": [
+    {"id": "intro", "text": "欢迎来到第二章。今天我们认识 Robin 机器人，学习 am/is/are 语法，听一个有趣的故事。"},
+    {"id": "robin", "text": "这是 Robin。My grandpa made him。Robin is short but strong. He is really clever. He can speak Chinese and English. He is strict, too. He makes me finish my homework. He is hard-working. He is very helpful at home."},
+    {"id": "grammar", "text": "学习 am/is/are。I am helpful. He is funny. She is kind. Miss Chen is a maths/science teacher. Mr Grey is a music/Chinese teacher. It is small. They are old. We are strong!"},
+    {"id": "story", "text": "故事时间。Zip: Our new PE teacher will come today! Zoom: Really? What's he like? Rabbit: I am your new PE teacher! Rabbit scores ten goals. Zoom: He must be tall and strong!"},
+    {"id": "quiz1", "text": "快速测验：Robin 是什么样的机器人？"},
+    {"id": "quiz2", "text": "下一题：He _____ funny. 用 am/is/are 填空。"},
+    {"id": "summary", "text": "第二章小结。Robin 是矮个子但强壮，聪明，严格，努力学习，乐于助人。语法：I am, He is, She is, It is, They are, We are。继续加油！"},
+    {"id": "finish", "text": "第二章学习完成。做得很好！"}
+  ]
+}

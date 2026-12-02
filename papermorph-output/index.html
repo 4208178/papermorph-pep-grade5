@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人教PEP版五年级上册英语 — Unit One</title>
+<meta name="description" content="五年级英语第一单元 What's he like? 带动画的交互课，描述人的形容词、老师介绍、对话练习与随堂测验。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d2b27'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='48' fill='%23f0b45a'%3E∞%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="lib/units.css">
+<link rel="stylesheet" href="lib/contents.css">
+<script src="lib/units.js"></script>
+<script src="lib/contents.js"></script>
+<link rel="expect" href="#ch01" blocking="render">
+</head>
+<body>
+<section id="cover">
+  <div class="chalk" aria-hidden="true">
+    <span style="left:7%;top:13%;--d:1.6">What's he like?</span>
+    <span style="right:8%;top:17%;--d:1.9">She's kind.</span>
+    <span style="left:5%;bottom:20%;--d:2.2">He's clever.</span>
+    <span style="right:6%;bottom:15%;--d:2.5">tall friendly</span>
+  </div>
+  <svg class="mascot draw" id="guide" width="210" height="147" aria-hidden="true"></svg>
+  <h1>五年级英语 上册</h1>
+  <p class="kicker">Unit One: What's he like?</p>
+  <p class="lede">人教PEP版五年级上册英语第一单元：学习用英语描述一个人长什么样、性格怎么样。带动画的交互课，含形容词词汇、老师介绍、对话练习与随堂测验。</p>
+  <div class="acts">
+    <a class="btn go" href="#contents" data-t="open">开始学习<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5 11.5 8 6 13.5 4.6 12.1 8.7 8 4.6 3.9z"/></svg></a>
+    <a class="btn quiet" id="resume" hidden></a>
+  </div>
+  <p class="meta" id="meta"></p>
+</section>
+
+<main id="contents">
+  <header class="top">
+    <a class="home" href="#book" aria-label="回到封面" data-t-label="toCover"><svg class="mascot" id="guideSmall" width="52" height="36" aria-hidden="true"></svg><strong>五年级英语 上册</strong></a>
+    <span class="prog" id="prog"></span>
+  </header>
+  <div id="units"></div>
+  <p class="refs-more" id="refsMore" hidden><a href="#references"><b data-t="references">参考资料</b><span id="refsCount"></span><i data-t="viewAll">查看全部 →</i></a></p>
+</main>
+
+<main id="refpage" aria-labelledby="refsTitle">
+  <header class="top">
+    <a class="back" href="#contents" data-t="backToContents">← 返回目录</a>
+    <span class="rp-book" id="rpBook"></span>
+  </header>
+  <section class="refs" id="references">
+    <h1 id="refsTitle" tabindex="-1" data-t="references">参考资料</h1>
+    <p class="lead" data-t="refsLead">本课引用的教材内容。</p>
+    <ol id="refList">
+      <li>人教PEP版五年级上册英语课本电子版，Unit One: What's he like?（第5-11页）</li>
+    </ol>
+  </section>
+</main>
+
+<script>
+// 章节目录：按顺序列出单元和章节
+Contents.book({
+  start: { unit: 1, chapter: 1 },
+  units: [
+    ['第一单元：认识人', [['Unit One: What\'s he like?', 10]]],
+  ],
+  hues: ['#f4a48c', '#86c9e8', '#f3c95c', '#e8a0c8', '#8fd6b0', '#bba8ee', '#f0b45a'],
+});
+</script>
+</body>
+</html>

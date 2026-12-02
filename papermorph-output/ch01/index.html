@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit One: What's he like? — 五年级英语 人教PEP版</title>
+<link rel="stylesheet" href="../lib/engine.css">
+<link rel="expect" href="#bar" blocking="render">
+</head>
+<body>
+<script src="../lib/engine.js"></script>
+<script>
+'use strict';
+const CHAPTER = { number: 1, title: "Unit One: What's he like?", minutes: 10, language: 'zh', next: '../ch02/' };
+
+/* ---------- beats: dur = seconds the beat runs without audio ---------- */
+const BEATS = [
+  // --- intro ---
+  ['intro', '单元介绍', (m, D) => {
+    const g = G(scene, { o: 0, y: 24 });
+    T(g, '五年级英语 上册', { x: 800, y: 300, size: 28, fill: COL.dim, anchor: 'middle' });
+    T(g, "Unit One: What's he like?", { x: 800, y: 420, size: 96, weight: 600, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .2, 1.1);
+    const r = T(scene, '学习用英语描述一个人：长什么样、性格怎么样', 800, 640, .9, { size: 30, fill: COL.dim, anchor: 'middle' });
+    tw(g, { o: 0, y: -24 }, D - 1.0, .8);
+    hide(r, D - 1.0, .8);
+  }, { dur: 8 }],
+
+  // --- characters ---
+  ['characters', '认识朋友们', (m, D) => {
+    panel(0);
+    const g = G(scene, { o: 0 });
+    T(g, 'Oliver', { x: 400, y: 220, size: 42, fill: COL.chalk, anchor: 'middle' });
+    T(g, '来自澳大利亚，腼腆但友好', { x: 400, y: 280, size: 24, fill: COL.dim, anchor: 'middle' });
+    T(g, 'Amy', { x: 800, y: 220, size: 42, fill: COL.chalk, anchor: 'middle' });
+    T(g, '安静，很努力', { x: 800, y: 280, size: 24, fill: COL.dim, anchor: 'middle' });
+    T(g, 'Robin', { x: 1200, y: 220, size: 42, fill: COL.chalk, anchor: 'middle' });
+    T(g, '智能机器人，聪明又强壮', { x: 1200, y: 280, size: 24, fill: COL.dim, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .4, 1.0);
+    tw(g, { o: 0, y: -40 }, D - 1.2, .8);
+  }, { dur: 10 }],
+
+  // --- adjectives ---
+  ['adjectives', '描述人的形容词', (m, D) => {
+    panel(0);
+    const words = [
+      ['clever', '聪明'], ['polite', '有礼貌'], ['quiet', '安静'],
+      ['hard-working', '努力学习的'], ['kind', '善良的'], ['funny', '有趣的'],
+      ['young', '年轻的'], ['old', '年纪大的'], ['tall', '高个子的'],
+      ['short', '矮个子的'], ['strict', '严格的'], ['helpful', '乐于助人的']
+    ];
+    words.forEach(([en, cn], i) => {
+      const x = 340 + (i % 6) * 260;
+      const y = 240 + Math.floor(i / 6) * 130;
+      const g = G(scene, { o: 0, x, y });
+      T(g, en, { x: 0, y: -22, size: 34, fill: COL.task, weight: 600, anchor: 'middle' });
+      T(g, cn, { x: 0, y: 22, size: 24, fill: COL.dim, anchor: 'middle' });
+      tw(g, { o: 1, y: -34 }, .3 + i * .07, .6);
+    });
+    tw(scene, { o: 0 }, D - 1.0, .8);
+  }, { dur: 12 }],
+
+  // --- teachers ---
+  ['teachers', '学校的老师们', (m, D) => {
+    panel(0);
+    const teachers = [
+      ['Miss White', '英语老师', '高，友好'],
+      ['Mr Young', '音乐老师', '年纪大，有趣'],
+      ['Mr Jones', '美术老师', '年轻'],
+      ['Mrs Smith', '校长', '高，严格'],
+      ['Mr Li', '数学老师', ''],
+      ['Miss Green', '科学老师', '']
+    ];
+    teachers.forEach(([name, subject, desc], i) => {
+      const x = 340 + (i % 3) * 440;
+      const y = 220 + Math.floor(i / 3) * 200;
+      const g = G(scene, { o: 0, x, y });
+      T(g, name, { x: 0, y: -45, size: 32, fill: COL.chalk, anchor: 'middle' });
+      T(g, subject, { x: 0, y: 0, size: 24, fill: COL.dim, anchor: 'middle' });
+      if (desc) T(g, desc, { x: 0, y: 40, size: 20, fill: COL.task, anchor: 'middle' });
+      tw(g, { o: 1, y: -34 }, .3 + i * .1, .6);
+    });
+    tw(scene, { o: 0 }, D - 1.0, .8);
+  }, { dur: 10 }],
+
+  // --- dialogue ---
+  ['dialogue', '对话练习', (m, D) => {
+    panel(0);
+    const g = G(scene, { o: 0 });
+    T(g, "Chen Jie: Ms Wang will be our new Chinese teacher.", { x: 800, y: 240, size: 26, fill: COL.chalk, anchor: 'middle' });
+    T(g, "John: Really? What's she like?", { x: 800, y: 300, size: 26, fill: COL.chalk, anchor: 'middle' });
+    T(g, "Chen Jie: She's kind.", { x: 800, y: 360, size: 26, fill: COL.chalk, anchor: 'middle' });
+    T(g, "John: Is she strict?", { x: 800, y: 420, size: 26, fill: COL.chalk, anchor: 'middle' });
+    T(g, "Chen Jie: Yes, sometimes. She's my mother!", { x: 800, y: 480, size: 26, fill: COL.chalk, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .4, 1.0);
+    tw(g, { o: 0 }, D - 1.0, .8);
+  }, { dur: 10 }],
+
+  // --- quiz 1 ---
+  ['quiz1', '快速测验：Wu Binbin', () => {}, {
+    ask: done => quiz(BAND, [{
+      id: 'c-wubinbin',
+      prompt: ['Wu Binbin 是什么样的人？'],
+      build: choice([
+        ['他很安静'],
+        ['他很聪明，也很有礼貌'],
+        ['他很害羞'],
+        ['他很年轻']
+      ], 1, '正确！教材第5页：That is Wu Binbin. He is very clever. He is polite, too.',
+        (v) => '不太对。教材说：He is very clever. He is polite, too. 他很聪明，也很有礼貌。')
+    }], done), dur: 12 }],
+
+  // --- quiz 2 ---
+  ['quiz2', '快速测验：Miss White', () => {}, {
+    ask: done => quiz(BAND, [{
+      id: 'c-misswhite',
+      prompt: ['Miss White 是什么样的英语老师？'],
+      build: choice([
+        ['她很高，很严格'],
+        ['她很友好，很高'],
+        ['她很老，很胖'],
+        ['她很瘦，很年轻']
+      ], 1, '正确！教材第8页：Miss White, English teacher, tall friendly.',
+        (v) => '不太对。教材说：tall friendly。她很高，也很友好。')
+    }], done), dur: 12 }],
+
+  // --- summary ---
+  ['summary', '单元小结', (m, D) => {
+    panel(0);
+    const g = G(scene, { o: 0 });
+    T(g, '第一单元小结', { x: 800, y: 180, size: 48, weight: 600, anchor: 'middle' });
+    T(g, "✓ 使用 What's he like? / What's she like? 询问别人怎么样", { x: 800, y: 280, size: 26, fill: COL.chalk, anchor: 'middle' });
+    T(g, "✓ 使用 He's... / She's... 来回答", { x: 800, y: 340, size: 26, fill: COL.chalk, anchor: 'middle' });
+    T(g, '✓ 形容词：clever, polite, quiet, kind, funny, tall, short, strict...', { x: 800, y: 400, size: 24, fill: COL.dim, anchor: 'middle' });
+    T(g, '记住：多听、多说、多读、多写！', { x: 800, y: 480, size: 28, fill: COL.task, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, .4, 1.0);
+  }, { dur: 8 }],
+
+  // --- finish ---
+  ['finish', '完成', () => {}, { ask: finishCard, dur: 5 }]
+].map(([id, title, run, extra]) => ({ id, title, run: run || (() => {}), ...extra }));
+
+boot();
+</script>
+</body>
+</html>

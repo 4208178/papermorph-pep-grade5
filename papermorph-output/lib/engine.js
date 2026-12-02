@@ -2106,6 +2106,31 @@ function buildSegs() {
     const k = segs.findIndex(f => e.clientX < f.parentNode.getBoundingClientRect().right + 2);
     goSeg(k < 0 ? segs.length - 1 : k, e.clientX);
   };
+  // Continuous progress bar overlay on top of the step segments: drag to jump anywhere in the chapter.
+  $('segs').style.position = 'relative';
+  const progress = document.createElement('input');
+  progress.type = 'range'; progress.min = '0'; progress.max = '10000'; progress.value = '0';
+  progress.id = 'progress';
+  Object.assign(progress.style, {
+    position: 'absolute', top: '0', left: '0',
+    width: '100%', height: '100%', opacity: '0', zIndex: '10', cursor: 'pointer',
+  });
+  progress.oninput = e => {
+    const pct = +progress.value / 10000;
+    const beatDurs = BEATS.map((b, i) => SND.len[i] || ((b.pre || 0) + TIMINGS[b.id].dur + HOLD));
+    const total = beatDurs.reduce((a, b) => a + b, 0);
+    const target = pct * total;
+    let acc = 0;
+    for (let i = 0; i < beatDurs.length; i++) {
+      if (acc + beatDurs[i] >= target || i === beatDurs.length - 1) {
+        const frac = (target - acc) / beatDurs[i];
+        hideCover(); seekInto(i, Math.max(0, Math.min(1, frac)));
+        break;
+      }
+      acc += beatDurs[i];
+    }
+  };
+  $('segs').appendChild(progress);
 }
 function goSeg(i, x) {
   const r = segs[i].parentNode.getBoundingClientRect();
@@ -2184,6 +2209,17 @@ let stepText = '';
 const setWidth = (f, w) => { if (f._w !== w) { f._w = w; f.style.width = w + '%'; } };
 function ui() {
   segs.forEach((f, k) => setWidth(f, k < P.i || P.done ? 100 : k > P.i ? 0 : Math.min(100, P.t / P.end * 100)));
+  // Keep the continuous progress bar in step with overall chapter progress.
+  const prog = $('progress');
+  if (prog) {
+    const beatDurs = BEATS.map((b, i) => SND.len[i] || ((b.pre || 0) + TIMINGS[b.id].dur + HOLD));
+    const total = beatDurs.reduce((a, b) => a + b, 0);
+    let acc = 0;
+    for (let i = 0; i < P.i; i++) acc += beatDurs[i];
+    acc += P.t;
+    const pct = total > 0 ? Math.round(acc / total * 10000) : 0;
+    if (prog.value !== String(pct)) prog.value = String(pct);
+  }
   const fr = $('frame');
   fr.classList.toggle('is-playing', P.playing && !P.done && !P.waiting);
   fr.classList.toggle('held', P.started && (!P.playing || P.done));   // paused or ended: full screen keeps the controls
@@ -2226,7 +2262,7 @@ function placeCaption(asking) {
   Object.assign(s, { bottom: bottom && bottom + 'px', left: left && left + 'px', maxWidth: width && width + 'px' });
 }
 let capText = '';
-try { captions = localStorage.getItem('captions') === '1'; } catch {}
+try { captions = localStorage.getItem('captions') !== '0'; } catch {}
 function setCaptions(on, save = true) {
   captions = on;
   $('bCC').setAttribute('aria-pressed', String(on));
@@ -2400,7 +2436,7 @@ function boot() {
     }).join('\n'));
   }
   if (qs.has('beat')) {
-    $('cover').hidden = true;
+    hideCover();
     seek(Math.max(0, Math.min(BEATS.length - 1, qs.get('beat') | 0)), false);
     P.t = +(qs.get('t') || 0);
     evalTo(P.t);

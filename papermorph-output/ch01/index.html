@@ -37,7 +37,7 @@ const BEATS = [
     T(g, '安静，很努力', { x: 800, y: 280, size: 24, fill: COL.dim, anchor: 'middle' });
     T(g, 'Robin', { x: 1200, y: 220, size: 42, fill: COL.chalk, anchor: 'middle' });
     T(g, '智能机器人，聪明又强壮', { x: 1200, y: 280, size: 24, fill: COL.dim, anchor: 'middle' });
-    tw(g, { o: 1, y: 0 }, m('start'), 1.0);
+    tw(g, { o: 1, y: 0 }, .1, 1.0);
     tw(g, { o: 0, y: -40 }, D - 1.2, .8);
   }],
 
@@ -50,13 +50,28 @@ const BEATS = [
       ['young', '年轻的'], ['old', '年纪大的'], ['tall', '高个子的'],
       ['short', '矮个子的'], ['strict', '严格的'], ['helpful', '乐于助人的']
     ];
+    // 从 TTS 词级时间读取每个形容词的实际开始时间，让它们跟着语音依次出现
+    const tm = TIMINGS['adjectives'];
+    const wordStart = {};
+    if (tm && tm.words) {
+        for (const [t, w] of tm.words) {
+            const key = w.toLowerCase();
+            if (/^(clever|polite|quiet|hard-working|kind|funny|young|old|tall|short|strict|helpful)$/.test(key) && wordStart[key] === undefined) {
+                wordStart[key] = t;
+            }
+        }
+    }
     words.forEach(([en, cn], i) => {
       const x = 340 + (i % 6) * 260;
       const y = 240 + Math.floor(i / 6) * 130;
       const g = G(scene, { o: 0, x, y });
       T(g, en, { x: 0, y: -22, size: 34, fill: COL.task, weight: 600, anchor: 'middle' });
       T(g, cn, { x: 0, y: 22, size: 24, fill: COL.dim, anchor: 'middle' });
-      tw(g, { o: 1, y: -34 }, .3 + i * .07, .6);
+      const start = wordStart[en.toLowerCase()] ?? (.3 + i * 2);
+      tw(g, { o: 1, y: -34 }, start, .6);
+      const nextI = i + 1;
+      const nextStart = nextI < words.length ? (wordStart[words[nextI][0].toLowerCase()] ?? (start + 2)) : D - 1;
+      tw(g, { o: 0, y: -34 }, Math.min(nextStart - .2, D - 1.2), .4);
     });
     tw(scene, { o: 0 }, D - 1.0, .8);
   }],

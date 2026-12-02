@@ -62,18 +62,16 @@ const BEATS = [
         }
     }
     words.forEach(([en, cn], i) => {
-      const x = 340 + (i % 6) * 260;
-      const y = 240 + Math.floor(i / 6) * 130;
+      const x = 300 + (i % 4) * 330;
+      const y = 250 + Math.floor(i / 4) * 140;
       const g = G(scene, { o: 0, x, y });
       T(g, en, { x: 0, y: -22, size: 34, fill: COL.task, weight: 600, anchor: 'middle' });
       T(g, cn, { x: 0, y: 22, size: 24, fill: COL.dim, anchor: 'middle' });
       const start = wordStart[en.toLowerCase()] ?? (.3 + i * 2);
-      tw(g, { o: 1, y: -34 }, start, .6);
-      const nextI = i + 1;
-      const nextStart = nextI < words.length ? (wordStart[words[nextI][0].toLowerCase()] ?? (start + 2)) : D - 1;
-      tw(g, { o: 0, y: -34 }, Math.min(nextStart - .2, D - 1.2), .4);
+      // 淡入，不位移，淡入后保持显示直到 beat 结束
+      tw(g, { o: 1, y: 0 }, start, .6);
+      tw(g, { o: 0, y: 0 }, D - 1.2, .6);
     });
-    tw(scene, { o: 0 }, D - 1.0, .8);
   }],
 
   // --- teachers ---

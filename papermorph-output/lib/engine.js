@@ -918,6 +918,9 @@ function reset() {
   scene.replaceChildren();
   for (const k in S) delete S[k];
   Object.assign(S, { dots: {}, tick: {}, rows: [], chips: [], samples: [], list: G(scene), line: G(scene), venn: G(scene) });
+  // Clear cross-beat animation state that causes lead-in pollution
+  TW.length = 0;
+  P.lead = {};
 }
 function tick(v) {
   const g = G(S.line, { o: 0 });

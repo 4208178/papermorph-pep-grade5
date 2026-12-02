@@ -12,7 +12,7 @@
 <script src="audio/zh/timings.js"></script>
 <script>
 'use strict';
-const CHAPTER = { number: 2, title: "Unit Two: Meet Robin!", minutes: 8, language: 'zh', next: '../ch03/' };
+const CHAPTER = { number: 2, title: "Unit Two: Meet Robin!", minutes: 8, language: 'zh', next: '../ch03/', lead: false };
 
 /* ---------- beats: m(k, off) returns the time narration word k starts ---------- */
 const BEATS = [
@@ -110,7 +110,7 @@ const BEATS = [
     T(g, '✓ am/is/are：I am..., He is..., She is..., It is..., They are..., We are...', { x: 800, y: 340, size: 22, fill: COL.chalk, anchor: 'middle' });
     T(g, '✓ 故事：新的体育老师是兔子 Rabbit，踢足球很好', { x: 800, y: 400, size: 22, fill: COL.dim, anchor: 'middle' });
     T(g, '继续加油，多听、多说、多读、多写！', { x: 800, y: 480, size: 26, fill: COL.task, anchor: 'middle' });
-    tw(g, { o: 1, y: 0 }, .4, 1.0);
+    tw(g, { o: 1, y: 0 }, .1, 1.0);
   }],
 
   // --- finish ---

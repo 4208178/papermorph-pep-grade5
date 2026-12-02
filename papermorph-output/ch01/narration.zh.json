@@ -1,0 +1,15 @@
+{
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "+0%",
+  "beats": [
+    {"id": "intro", "text": "欢迎来到五年级英语第一单元。[[start]]今天我们学习 How to describe people，用英语描述一个人长什么样、性格怎么样。"},
+    {"id": "characters", "text": "首先认识单元里的朋友们。Oliver，来自澳大利亚，腼腆但友好。Amy，安静，很努力。Robin，智能机器人，聪明又强壮。"},
+    {"id": "adjectives", "text": "接着学习描述人的形容词。clever，聪明。polite，有礼貌。quiet，安静。hard-working，努力学习的。kind，善良的。funny，有趣的。young，年轻的。old，年纪大的。tall，高个子的。short，矮个子的。strict，严格的。helpful，乐于助人的。"},
+    {"id": "teachers", "text": "学校的老师们：Miss White，英语老师，高，友好。Mr Young，音乐老师，年纪大，有趣。Mr Jones，美术老师，年轻。Mrs Smith，校长，高，严格。Mr Li，数学老师。Miss Green，科学老师。"},
+    {"id": "dialogue", "text": "听一段对话。Chen Jie 说：Ms Wang will be our new Chinese teacher。John 问：Really？What's she like？Chen Jie 答：She's kind。John 追问：Is she strict？Chen Jie 说：Yes, sometimes。She's my mother！"},
+    {"id": "quiz1", "text": "快速测验：Wu Binbin 是什么样的人？"},
+    {"id": "quiz2", "text": "下一题：Miss White 是什么样的英语老师？"},
+    {"id": "summary", "text": "第一单元小结。使用 What's he like? / What's she like? 询问别人怎么样。使用 He's... / She's... 来回答。形容词有：clever, polite, quiet, kind, funny, tall, short, strict……记住：多听、多说、多读、多写！"},
+    {"id": "finish", "text": "第一单元学习完成。做得很好！"}
+  ]
+}

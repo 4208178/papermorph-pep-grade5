@@ -5,26 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Unit One: What's he like? — 五年级英语 人教PEP版</title>
 <link rel="stylesheet" href="../lib/engine.css">
-<link rel="expect" href="#bar" blocking="render">
+<link rel="stylesheet" href="../lib/volume.css">
 </head>
 <body>
 <script src="../lib/engine.js"></script>
+<script src="audio/zh/timings.js"></script>
 <script>
 'use strict';
 const CHAPTER = { number: 1, title: "Unit One: What's he like?", minutes: 10, language: 'zh', next: '../ch02/' };
 
-/* ---------- beats: dur = seconds the beat runs without audio ---------- */
+/* ---------- beats: m(k, off) returns the time narration word k starts; D = pre + audio duration ---------- */
 const BEATS = [
   // --- intro ---
   ['intro', '单元介绍', (m, D) => {
     const g = G(scene, { o: 0, y: 24 });
     T(g, '五年级英语 上册', { x: 800, y: 300, size: 28, fill: COL.dim, anchor: 'middle' });
     T(g, "Unit One: What's he like?", { x: 800, y: 420, size: 96, weight: 600, anchor: 'middle' });
-    tw(g, { o: 1, y: 0 }, .2, 1.1);
-    const r = T(scene, '学习用英语描述一个人：长什么样、性格怎么样', 800, 640, .9, { size: 30, fill: COL.dim, anchor: 'middle' });
+    tw(g, { o: 1, y: 0 }, m('start'), 1.1);
+    const r = T(scene, '学习用英语描述一个人：长什么样、性格怎么样', 800, 640, m('start') + 1.0, { size: 30, fill: COL.dim, anchor: 'middle' });
     tw(g, { o: 0, y: -24 }, D - 1.0, .8);
     hide(r, D - 1.0, .8);
-  }, { dur: 8 }],
+  }],
 
   // --- characters ---
   ['characters', '认识朋友们', (m, D) => {
@@ -36,9 +37,9 @@ const BEATS = [
     T(g, '安静，很努力', { x: 800, y: 280, size: 24, fill: COL.dim, anchor: 'middle' });
     T(g, 'Robin', { x: 1200, y: 220, size: 42, fill: COL.chalk, anchor: 'middle' });
     T(g, '智能机器人，聪明又强壮', { x: 1200, y: 280, size: 24, fill: COL.dim, anchor: 'middle' });
-    tw(g, { o: 1, y: 0 }, .4, 1.0);
+    tw(g, { o: 1, y: 0 }, m('start'), 1.0);
     tw(g, { o: 0, y: -40 }, D - 1.2, .8);
-  }, { dur: 10 }],
+  }],
 
   // --- adjectives ---
   ['adjectives', '描述人的形容词', (m, D) => {
@@ -58,7 +59,7 @@ const BEATS = [
       tw(g, { o: 1, y: -34 }, .3 + i * .07, .6);
     });
     tw(scene, { o: 0 }, D - 1.0, .8);
-  }, { dur: 12 }],
+  }],
 
   // --- teachers ---
   ['teachers', '学校的老师们', (m, D) => {
@@ -81,7 +82,7 @@ const BEATS = [
       tw(g, { o: 1, y: -34 }, .3 + i * .1, .6);
     });
     tw(scene, { o: 0 }, D - 1.0, .8);
-  }, { dur: 10 }],
+  }],
 
   // --- dialogue ---
   ['dialogue', '对话练习', (m, D) => {
@@ -94,7 +95,7 @@ const BEATS = [
     T(g, "Chen Jie: Yes, sometimes. She's my mother!", { x: 800, y: 480, size: 26, fill: COL.chalk, anchor: 'middle' });
     tw(g, { o: 1, y: 0 }, .4, 1.0);
     tw(g, { o: 0 }, D - 1.0, .8);
-  }, { dur: 10 }],
+  }],
 
   // --- quiz 1 ---
   ['quiz1', '快速测验：Wu Binbin', () => {}, {
@@ -108,7 +109,8 @@ const BEATS = [
         ['他很年轻']
       ], 1, '正确！教材第5页：That is Wu Binbin. He is very clever. He is polite, too.',
         (v) => '不太对。教材说：He is very clever. He is polite, too. 他很聪明，也很有礼貌。')
-    }], done), dur: 12 }],
+    }], done)
+  }],
 
   // --- quiz 2 ---
   ['quiz2', '快速测验：Miss White', () => {}, {
@@ -122,7 +124,8 @@ const BEATS = [
         ['她很瘦，很年轻']
       ], 1, '正确！教材第8页：Miss White, English teacher, tall friendly.',
         (v) => '不太对。教材说：tall friendly。她很高，也很友好。')
-    }], done), dur: 12 }],
+    }], done)
+  }],
 
   // --- summary ---
   ['summary', '单元小结', (m, D) => {
@@ -134,10 +137,10 @@ const BEATS = [
     T(g, '✓ 形容词：clever, polite, quiet, kind, funny, tall, short, strict...', { x: 800, y: 400, size: 24, fill: COL.dim, anchor: 'middle' });
     T(g, '记住：多听、多说、多读、多写！', { x: 800, y: 480, size: 28, fill: COL.task, anchor: 'middle' });
     tw(g, { o: 1, y: 0 }, .4, 1.0);
-  }, { dur: 8 }],
+  }],
 
   // --- finish ---
-  ['finish', '完成', () => {}, { ask: finishCard, dur: 5 }]
+  ['finish', '完成', () => {}, { ask: finishCard }]
 ].map(([id, title, run, extra]) => ({ id, title, run: run || (() => {}), ...extra }));
 
 boot();

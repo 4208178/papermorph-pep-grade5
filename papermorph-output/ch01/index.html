@@ -21,9 +21,9 @@ const BEATS = [
     const g = G(scene, { o: 0, y: 24 });
     T(g, '五年级英语 上册', { x: 800, y: 300, size: 28, fill: COL.dim, anchor: 'middle' });
     T(g, "Unit One: What's he like?", { x: 800, y: 420, size: 96, weight: 600, anchor: 'middle' });
-    tw(g, { o: 1, y: 0 }, m('start'), 1.1);
+    tw(g, { o: 1 }, m('start'), 1.1);
     const r = T(scene, '学习用英语描述一个人：长什么样、性格怎么样', 800, 640, m('start') + 1.0, { size: 30, fill: COL.dim, anchor: 'middle' });
-    tw(g, { o: 0, y: -24 }, D - 1.0, .8);
+    tw(g, { o: 0 }, D - 1.0, .8);
     hide(r, D - 1.0, .8);
   }],
 
@@ -37,8 +37,8 @@ const BEATS = [
     T(g, '安静，很努力', { x: 800, y: 280, size: 24, fill: COL.dim, anchor: 'middle' });
     T(g, 'Robin', { x: 1200, y: 220, size: 42, fill: COL.chalk, anchor: 'middle' });
     T(g, '智能机器人，聪明又强壮', { x: 1200, y: 280, size: 24, fill: COL.dim, anchor: 'middle' });
-    tw(g, { o: 1, y: 0 }, .1, 1.0);
-    tw(g, { o: 0, y: -40 }, D - 1.2, .8);
+    tw(g, { o: 1 }, .1, 1.0);
+    tw(g, { o: 0 }, D - 1.2, .8);
   }],
 
   // --- adjectives ---
@@ -68,9 +68,9 @@ const BEATS = [
       T(g, en, { x: 0, y: -22, size: 34, fill: COL.task, weight: 600, anchor: 'middle' });
       T(g, cn, { x: 0, y: 22, size: 24, fill: COL.dim, anchor: 'middle' });
       const start = wordStart[en.toLowerCase()] ?? (.3 + i * 2);
-      // 淡入，不位移，淡入后保持显示直到 beat 结束
-      tw(g, { o: 1, y: 0 }, start, .6);
-      tw(g, { o: 0, y: 0 }, D - 1.2, .6);
+      // 只缓动透明度，位置由 G() 固定设置，不随 tw() 移动
+      tw(g, { o: 1 }, start, .6);
+      tw(g, { o: 0 }, D - 1.2, .6);
     });
   }],
 
@@ -92,7 +92,7 @@ const BEATS = [
       T(g, name, { x: 0, y: -45, size: 32, fill: COL.chalk, anchor: 'middle' });
       T(g, subject, { x: 0, y: 0, size: 24, fill: COL.dim, anchor: 'middle' });
       if (desc) T(g, desc, { x: 0, y: 40, size: 20, fill: COL.task, anchor: 'middle' });
-      tw(g, { o: 1, y: -34 }, .3 + i * .1, .6);
+      tw(g, { o: 1 }, .3 + i * .1, .6);
     });
     tw(scene, { o: 0 }, D - 1.0, .8);
   }],

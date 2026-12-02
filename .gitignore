@@ -4,3 +4,8 @@ __pycache__/
 .DS_Store
 Thumbs.db
 *.log
+
+# Export dist (large frame screenshots)
+dist/
+papermorph-output/ch01_frames/
+papermorph-output/ch02_frames/

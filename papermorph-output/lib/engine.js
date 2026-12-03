@@ -918,6 +918,10 @@ function reset() {
   scene.replaceChildren();
   for (const k in S) delete S[k];
   Object.assign(S, { dots: {}, tick: {}, rows: [], chips: [], samples: [], list: G(scene), line: G(scene), venn: G(scene) });
+  // A beat that faded the whole scene (tw(scene, {o: 0})) must not leave later beats invisible:
+  // restore the scene element's own opacity on every rebuild (style and attribute).
+  scene.style.opacity = '';
+  scene.setAttribute('opacity', '1');
   // Clear cross-beat animation state that causes lead-in pollution
   TW.length = 0;
   P.lead = {};
